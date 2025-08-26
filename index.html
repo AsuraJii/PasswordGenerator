@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Secure the Pasword</h1>
+            <p>Advanced Password Manager & Generator</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Password Generator</h2>
+                <div class="password-generator">
+                    <div class="password-display">
+                        <input type="text" id="generatedPassword" class="password-input"
+                            placeholder="Your secure password will appear here..." readonly>
+                        <button class="btn btn-secondary" onclick="copyToClipboard()">📋 Copy</button>
+                        <button class="btn btn-primary" onclick="generatePassword()">🔄 Generate</button>
+                    </div>
+
+                    <div class="strength-meter">
+                        <div class="strength-bar">
+                            <div id="strengthFill" class="strength-fill"></div>
+                        </div>
+                        <div id="strengthText" class="strength-text">Generate a password to check strength</div>
+                    </div>
+
+                    <div class="options">
+                        <div class="option-group">
+                            <h4>Password Length</h4>
+                            <div class="slider-container">
+                                <label for="lengthSlider">Length: <span id="lengthValue">12</span></label>
+                                <input type="range" id="lengthSlider" class="slider" min="6" max="50" value="12"
+                                    oninput="updateLength()">
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <h4>Character Types</h4>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="uppercase" checked>
+                                    <label for="uppercase">Uppercase Letters (A-Z)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lowercase" checked>
+                                    <label for="lowercase">Lowercase Letters (a-z)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="numbers" checked>
+                                    <label for="numbers">Numbers (0-9)</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="symbols" checked>
+                                    <label for="symbols">Special Characters (!@#$%)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+    <script src="script.js"></script>
+</body>
+</html>
